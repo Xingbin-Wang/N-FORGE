@@ -1,0 +1,42 @@
+Feature,Original_41D,Final_35D,Round_1_variation,Removal_reason,Evidence,Evidence_class
+MFE_15nt,yes,yes,retained,,,CODE_VERIFIED
+MFE_per_nt_15,yes,no,"Not constant (17 distinct in the 200-design table) but exactly collinear with MFE_15nt: max|MFE15nt - 15*per_nt| = 1.33e-15, r = 1.0.",Redundant with MFE_15nt (normalisation by a fixed length).,features_model0.py FEATURE_ORDER; model0_feature_dictionary.csv; model0_pipeline.md L63; FEATURES-GM.csv header; numeric collinearity re-checked in this closeout,DATA_VERIFIED (constantness/redundancy) + OWNER_CONFIRMED (decision motive)
+MFE_30nt,yes,yes,retained,,,CODE_VERIFIED
+MFE_per_nt_30,yes,no,"Not constant (58 distinct) but exactly collinear with MFE_30nt: max|MFE30nt - 30*per_nt| = 2.66e-15, r = 1.0.",Redundant with MFE_30nt (normalisation by a fixed length).,features_model0.py FEATURE_ORDER; model0_feature_dictionary.csv; model0_pipeline.md L63; FEATURES-GM.csv header; numeric collinearity re-checked in this closeout,DATA_VERIFIED (constantness/redundancy) + OWNER_CONFIRMED (decision motive)
+GC_15,yes,yes,retained,,,CODE_VERIFIED
+GC_30,yes,yes,retained,,,CODE_VERIFIED
+M_charge,yes,no,"Constant 0 in the 3,084 natural genes and in the 200-design Round-1 table (nunique = 1); absent from the 177-construct production table.","P1 is the invariant initiator methionine, whose charge is 0; no discriminative information.",Model0_Feature_Dictionary.xlsx F07 (M=0); model0_feature_dictionary.csv; Result2_Phase1_Main_Report.md L110-112,DATA_VERIFIED (constantness) + OWNER_CONFIRMED (decision motive)
+M_cleavage,yes,yes,retained,,,CODE_VERIFIED
+pos1_category,yes,yes,retained,,,CODE_VERIFIED
+pos1_charge,yes,yes,retained,,,CODE_VERIFIED
+pos1_hydro,yes,yes,retained,,,CODE_VERIFIED
+pos1_polarity,yes,yes,retained,,,CODE_VERIFIED
+pos2_category,yes,yes,retained,,,CODE_VERIFIED
+pos2_charge,yes,yes,retained,,,CODE_VERIFIED
+pos2_hydro,yes,yes,retained,,,CODE_VERIFIED
+pos2_polarity,yes,yes,retained,,,CODE_VERIFIED
+pos3_category,yes,yes,retained,,,CODE_VERIFIED
+pos3_charge,yes,yes,retained,,,CODE_VERIFIED
+pos3_hydro,yes,yes,retained,,,CODE_VERIFIED
+pos3_polarity,yes,yes,retained,,,CODE_VERIFIED
+seg5_7_total_charge,yes,yes,retained,,,CODE_VERIFIED
+seg5_7_mean_hydro,yes,yes,retained,,,CODE_VERIFIED
+seg5_7_polarity_ratio,yes,yes,retained,,,CODE_VERIFIED
+seg8_10_total_charge,yes,yes,retained,,,CODE_VERIFIED
+seg8_10_mean_hydro,yes,yes,retained,,,CODE_VERIFIED
+seg8_10_polarity_ratio,yes,yes,retained,,,CODE_VERIFIED
+global_total_charge,yes,yes,retained,,,CODE_VERIFIED
+global_mean_hydro,yes,yes,retained,,,CODE_VERIFIED
+global_polarity_ratio,yes,yes,retained,,,CODE_VERIFIED
+KR_rich,yes,yes,retained,,,CODE_VERIFIED
+DE_rich,yes,yes,retained,,,CODE_VERIFIED
+polyK,yes,no,"177/177 constructs = 0 in the production table (nunique = 1); only 11/3,084 natural genes = 1.",Dropped by the training script's constant-column filter; explicitly named in the code comments.,"train_RF_aligned_fixed.py L49/153/168; ranker_optimize_no_scaler.py L229-239 ('delete all-constant columns, e.g. polyK if all 0'); MODEL_TABLE.csv 177x39; Task01 BRIEF section 3.3",CODE_VERIFIED + ARTIFACT_VERIFIED + DATA_VERIFIED
+KxxD,yes,yes,retained,,,CODE_VERIFIED
+P_rich,yes,yes,retained,,,CODE_VERIFIED
+Hydro_stretch,yes,yes,retained,,,CODE_VERIFIED
+mean_codon_freq,yes,yes,retained,,,CODE_VERIFIED
+min_codon_freq,yes,yes,retained,,,CODE_VERIFIED
+low_freq_ratio_q25,yes,yes,retained,,,CODE_VERIFIED
+std_codon_freq,yes,yes,retained,,,CODE_VERIFIED
+MFE15_missing,yes,no,"Constant 0 in the 3,084 natural genes and in the 200-design Round-1 table (nunique = 1).","No RNAfold failure occurred, so the QC flag carries no information.",Model0_Feature_Dictionary.xlsx F40; Model0_Feature_Dictionary.xlsx F41 (MFE30); Result2 computational-methods facts on missing indicators,DATA_VERIFIED (constantness) + OWNER_CONFIRMED (decision motive)
+MFE30_missing,yes,no,"Constant 0 in the 3,084 natural genes and in the 200-design Round-1 table (nunique = 1).","No RNAfold failure occurred, so the QC flag carries no information.",Model0_Feature_Dictionary.xlsx F41; Result2 computational-methods facts on missing indicators,DATA_VERIFIED (constantness) + OWNER_CONFIRMED (decision motive)

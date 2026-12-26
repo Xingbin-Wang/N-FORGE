@@ -1,0 +1,45 @@
+# Demo overrides. Synthetic data only; never used for a reported result.
+config_version: "R4-CANON-2.1.0-RC2-DEMO"
+outcome: log2FC
+sequence: peptide_10aa
+dna: mRNA_30nt
+block: selection_block_fine
+cluster: seq_aware_group
+alpha: 0.05
+ci_multiplier: 1.96
+p_value: two_sided_t
+expected_n: null            # demo row count is whatever the generator wrote
+n_perm_screen: 100
+seed_screen: 20260928
+shortlist_threshold: 0.10
+n_perm_short: 200
+seed_short: 20260929
+motif: {k_values: [2, 3], preferred_n: {2: 8, 3: 6, 4: 5}, broad_n: 3,
+        perm_screen: 50, perm_final: 100, perm_seed: 20260928,
+        rescreen_p: 0.10, rescreen_q: 0.10, min_within_sd_frac: 0.02,
+        concentration_share: 0.80}
+class_motif: {k_values: [2], preferred_n: {2: 10, 3: 8, 4: 6}, low_n: 4,
+              perm_screen: 50, perm_final: 100, perm_seed: 30042,
+              rescreen_p: 0.10, rescreen_q: 0.10, concentration_share: 0.80}
+position: {omnibus_positions: [2, 3, 4, 5], omnibus_min_block_rows: 6,
+           omnibus_min_block_residues: 2, residue_min_treated: 3,
+           residue_min_control: 5, residue_perm: 50, residue_seed: 20260935,
+           residue_tier_rounds: 2, residue_tier_blocks: 3,
+           residue_tier_min_round_n: 3, residue_tier_min_block_n: 3,
+           pair_list: [[P2,P7],[P4,P5]], pair_min_cell: 3, pair_min_cells: 3,
+           pair_perm: 50, pair_seed: 20260929}
+multiplicity: {family_scope: demo, global_scope: demo, views: [family_bh, global_bh_parametric, global_bh_permutation]}
+local_descriptors: {n: 13, window: "P2-P10", model_a: "local + block",
+                    model_b: "full sample z-scored", lobo: model_a_only,
+                    focal: [global_polarity_ratio, global_mean_hydro]}
+shap: {models: [RF, CatBoost, XGBRanker], scales: {RF: log2FC, CatBoost: log2FC, XGBRanker: "ranking margin"},
+       pool_across_models: false, cv_repeats: 2, n_folds: 3, seed_base: 30042, seed_step: 97,
+       additivity_tol: 1.0e-5}
+inputs:
+  # demo_* names on purpose: the demo files must not be mistakable for the study inputs
+  round1: demo_round1.csv
+  round2: demo_round2.csv
+  round3: demo_round3.csv
+  feature_matrix: demo_feature_matrix.csv
+  groups: demo_groups.csv
+  master_order: demo_master_order.csv

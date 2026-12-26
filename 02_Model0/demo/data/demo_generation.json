@@ -1,0 +1,17 @@
+{
+  "_note": "Synthetic demonstration assets. No real designed sequence, no experimental label, no frozen-library member.",
+  "generator": "internal-only build_demo_assets.py (not shipped)",
+  "seed": 20261126,
+  "n_candidates": 120,
+  "n_reference": 300,
+  "codon_table_source": "public P. pastoris codon-usage table shipped with code (frequency-ranked)",
+  "protected_sequence_set_size_internal_only": 1999978,
+  "exact_overlap_with_protected": 0,
+  "exact_overlap_within_demo": 0,
+  "demo_threshold_note": "top/bottom 10% is a demonstration parameter, NOT the historical 1% candidate-selection setting",
+  "sha256": {
+    "demo_candidates.csv": "5765e2034dccb543d2c782ec1013d14b48b45eef0a9bad02ef807b09f830e90f",
+    "demo_reference_features.csv": "71db07807146a88eae4fc9bf352013d1d36feccd11fc62368930f2ac43316a08",
+    "demo_reference_sequences.csv": "845c96e74eef518d71cdceb4fb60005faa1df25474f423bf557d8471b167a4cb"
+  }
+}

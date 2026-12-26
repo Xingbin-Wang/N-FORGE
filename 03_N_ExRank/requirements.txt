@@ -1,0 +1,19 @@
+# Verified environment for N-FORGE Supplementary Code v1.0 -> 03_N_ExRank
+# Python 3.12.9 is the verified interpreter (see environment.yml); it is an interpreter
+# requirement, not a pip package, so it is not listed as a requirement below.
+# Historical environment partially recorded only: scikit-learn 1.8.0 is the version
+# recorded inside the frozen model pickles. Everything below is what this package
+# was actually executed and tested with.
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.9.0
+catboost==1.2.10
+xgboost==3.4.1
+joblib==1.5.1
+openpyxl==3.1.5
+XlsxWriter==3.2.9
+# ViennaRNA / RNAfold is a system dependency, not a pip package:
+#   conda install -c bioconda viennarna      (Linux/macOS/WSL)
+#   https://www.tbi.univie.ac.at/RNA/        (Windows installer)
+# Verified with RNAfold 2.7.2.

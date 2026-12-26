@@ -1,2 +1,35 @@
-# Auto detect text files and perform LF normalization
+# Line-ending policy: text files are stored and checked out with LF.
 * text=auto
+
+*.py text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.tsv text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.cff text eol=lf
+*.sh text eol=lf
+*.faa text eol=lf
+LICENSE text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Binary artefacts
+*.pkl binary
+*.pickle binary
+*.joblib binary
+*.cbm binary
+*.xlsx binary
+*.png binary
+*.jpg binary
+*.zip binary
+
+# Frozen model artefacts and preprocessor files: keep bytes and SHA-256 exactly as released.
+# Path rules are placed last so they override the extension rules above.
+02_Model0/models/** -text
+03_N_ExRank/models/** -text
+# Documentation inside the model directories stays normal text.
+02_Model0/models/README.md text eol=lf
+03_N_ExRank/models/README.md text eol=lf

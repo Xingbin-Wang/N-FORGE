@@ -1,0 +1,125 @@
+{
+  "model_name": "V3",
+  "canonical_name_note": "The scientific model name is V3. Directory suffix v1 is build/version provenance only.",
+  "training_n": 318,
+  "rounds": {
+    "Round1": 177,
+    "Round2": 90,
+    "Round3": 51
+  },
+  "round3_status": {
+    "designed": 53,
+    "measured": 51,
+    "construction_failed": 2,
+    "pending": 0,
+    "failed_ids": [
+      "N7",
+      "A1"
+    ]
+  },
+  "target": "log2FC",
+  "feature_schema": [
+    "MFE_15nt",
+    "MFE_30nt",
+    "GC_15",
+    "GC_30",
+    "M_cleavage",
+    "pos1_category",
+    "pos1_charge",
+    "pos1_hydro",
+    "pos1_polarity",
+    "pos2_category",
+    "pos2_charge",
+    "pos2_hydro",
+    "pos2_polarity",
+    "pos3_category",
+    "pos3_charge",
+    "pos3_hydro",
+    "pos3_polarity",
+    "seg5_7_total_charge",
+    "seg5_7_mean_hydro",
+    "seg5_7_polarity_ratio",
+    "seg8_10_total_charge",
+    "seg8_10_mean_hydro",
+    "seg8_10_polarity_ratio",
+    "global_total_charge",
+    "global_mean_hydro",
+    "global_polarity_ratio",
+    "KR_rich",
+    "DE_rich",
+    "KxxD",
+    "P_rich",
+    "Hydro_stretch",
+    "mean_codon_freq",
+    "min_codon_freq",
+    "low_freq_ratio_q25",
+    "std_codon_freq"
+  ],
+  "n_features": 35,
+  "categorical_features": [
+    "pos1_category",
+    "pos2_category",
+    "pos3_category"
+  ],
+  "model_artifacts": {
+    "RF": "V3_RF.joblib",
+    "CatBoost": "V3_CatBoost.cbm",
+    "XGBRanker": "V3_XGBRanker.json"
+  },
+  "consensus_definition": {
+    "formula": "consensus = (pct_RF + pct_CatBoost + pct_XGBRanker) / 3",
+    "weights": {
+      "RF": 0.3333333333333333,
+      "CatBoost": 0.3333333333333333,
+      "XGBRanker": 0.3333333333333333
+    },
+    "weight_policy": "equal 1:1:1; not optimised, must not be re-weighted",
+    "percentile_definition": "pandas Series.rank(method='average', pct=True) within the evaluation scope",
+    "ranking_direction": "descending (higher consensus = better predicted expression)",
+    "tie_handling": "average-rank percentiles",
+    "individual_model_role": {
+      "RF": "complementary / interpretable regression; output = predicted log2FC",
+      "CatBoost": "primary continuous-expression model; FCContinuous weighted; output = predicted log2FC",
+      "XGBRanker": "ranking specialist; unbounded ranking score, must be converted to percentile before pooling"
+    },
+    "metrics_allowed": [
+      "Spearman",
+      "NDCG",
+      "HitRate",
+      "EF"
+    ],
+    "metrics_forbidden": [
+      "R2",
+      "RMSE",
+      "MAE"
+    ],
+    "forbidden_reason": "consensus is a ranking score, not a log2FC prediction"
+  },
+  "cv": {
+    "scheme": "StratifiedGroupKFold",
+    "n_splits": 5,
+    "n_repeats": 20,
+    "seed_rule": "30042 + 97*(repeat+1)",
+    "per_fold_model_seed": "seed + fold",
+    "group_rule": "canonical build_groups(hd=1)"
+  },
+  "final_fit_seed": 31041,
+  "training_date": "2026-09-27 14:22:19",
+  "source_dataset_hashes": {
+    "V3_MASTER_TABLE_318.csv": "fdb080bcb9f472c9fb9ae718ce78cf5132951bad554a3a19ea08e4e5943f82b9",
+    "V3_FEATURE_MATRIX_318.csv": "6faa5b9724305f45b4d183df963e7e4e871bfdb834386ae6c42052f27dc5243e",
+    "GROUP_ASSIGNMENTS_318.csv": "28d6142cada305f96f1e4725f3bf7382abad40a2182c97d107dba2d59f837c90",
+    "CV_SPLITS_318.csv": "3aee90fb57f3251c4cf57d6163e0753861b67ab36e31454138ac303e6ca05dd0",
+    "round3荧光统计.xlsx": "6f93dcc152651bddbf0837dc67ff351f10acd7167cfbf995b882452551117f35",
+    "round3构建库.xlsx": "19ba727c6029446ce18baf51a1c92f510b9645a6abe8c0a13cad0355afff8b1f"
+  },
+  "supersedes": {
+    "model": "Final-46",
+    "training_n": 313,
+    "round3_measured_n": 46,
+    "status": "HISTORICAL FROZEN SNAPSHOT (unchanged)"
+  },
+  "intended_use": "ranking / prioritisation of large N-terminal 10-aa candidate libraries under limited experimental budget",
+  "not_intended_use": "exact FC prediction / absolute protein-expression quantification",
+  "prospective_validation": "V3 has NO independent prospective validation. Round3 is part of the training set. Prospective evidence remains V1->Round2 and Frozen V2->Round3."
+}

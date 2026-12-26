@@ -1,0 +1,108 @@
+# Result 4 canonical statistical configuration (RC2).
+# ONE source of truth. Every value verified against the archived implementation;
+# see docs/COMPUTATIONAL_METHODS_FACTS.md for the evidence trail.
+
+config_version: "R4-CANON-2.1.0-RC2"
+frozen_on: "2026-12-01"
+
+# ---- column names -------------------------------------------------------
+outcome: log2FC
+sequence: peptide_10aa
+dna: mRNA_30nt
+block: selection_block_fine
+cluster: seq_aware_group
+
+# ---- inference ----------------------------------------------------------
+alpha: 0.05
+ci_multiplier: 1.96
+p_value: two_sided_t
+expected_n: 318
+
+# ---- global feature permutation (two stage) -----------------------------
+n_perm_screen: 2000
+seed_screen: 20260928
+shortlist_threshold: 0.10
+n_perm_short: 5000
+seed_short: 20260929
+
+# ---- exact motif scan ---------------------------------------------------
+motif:
+  k_values: [2, 3, 4]
+  preferred_n: {2: 8, 3: 6, 4: 5}   # frozen support floors
+  broad_n: 3
+  perm_screen: 500
+  perm_final: 2000
+  perm_seed: 20260928
+  rescreen_p: 0.10
+  rescreen_q: 0.10
+  min_within_sd_frac: 0.02
+  concentration_share: 0.80        # diagnostic only, never an exclusion rule
+
+# ---- class motif scan ---------------------------------------------------
+class_motif:
+  k_values: [2, 3, 4]
+  preferred_n: {2: 10, 3: 8, 4: 6}
+  low_n: 4
+  perm_screen: 500
+  perm_final: 2000
+  perm_seed: 30042
+  rescreen_p: 0.10
+  rescreen_q: 0.10
+  concentration_share: 0.80
+
+# ---- position analysis --------------------------------------------------
+position:
+  omnibus_positions: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  omnibus_min_block_rows: 6        # -> n = 313 (R3_BRIDGE_EXPLORATION excluded)
+  omnibus_min_block_residues: 2
+  residue_min_treated: 3           # below either floor -> recorded NON_ESTIMABLE
+  residue_min_control: 5
+  residue_perm: 400
+  residue_seed: 20260935           # RNG_SEED + 7
+  residue_tier_rounds: 2
+  residue_tier_blocks: 3
+  residue_tier_min_round_n: 3
+  residue_tier_min_block_n: 3
+  pair_list: [[P2,P7],[P2,P10],[P7,P10],[P4,P5],[P5,P6],[P6,P7],[P7,P8],[P8,P9]]
+  pair_min_cell: 5
+  pair_min_cells: 4
+  pair_perm: 300
+  pair_seed: 20260929
+
+# ---- multiplicity -------------------------------------------------------
+multiplicity:
+  family_scope: "7 pre-defined feature families"
+  global_scope: "31 estimable numeric features (32 tested - KxxD)"
+  views: [family_bh, global_bh_parametric, global_bh_permutation]
+
+# ---- local descriptors --------------------------------------------------
+local_descriptors:
+  n: 13
+  window: "P2-P10 (9 residues; M1 excluded)"
+  model_a: "local + block, informative blocks, CR1"
+  model_b: "full sample, z-scored local + 2 global covariates + block; NO informative-block filter"
+  lobo: model_a_only
+  focal: [global_polarity_ratio, global_mean_hydro]
+
+# ---- SHAP ---------------------------------------------------------------
+shap:
+  models: [RF, CatBoost, XGBRanker]
+  scales:
+    RF: "log2FC prediction"
+    CatBoost: "log2FC prediction"
+    XGBRanker: "ranking margin"
+  pool_across_models: false        # never combine or average the three SHAP objects
+  cv_repeats: 20
+  n_folds: 5
+  seed_base: 30042
+  seed_step: 97
+  additivity_tol: 1.0e-5
+
+# ---- inputs (logical names resolved under RESULT4_DATA_ROOT) ------------
+inputs:
+  round1: Round1_final_measured.csv
+  round2: Round2_final_measured.csv
+  round3: Round3_final_51_measured.csv
+  feature_matrix: V3_FEATURE_MATRIX_318.csv
+  groups: GROUP_ASSIGNMENTS_318.csv
+  master_order: V3_MASTER_TABLE_318.csv

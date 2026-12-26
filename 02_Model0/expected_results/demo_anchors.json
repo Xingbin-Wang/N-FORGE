@@ -1,0 +1,11 @@
+{
+  "_comment": "Deterministic structural anchors for the synthetic demo, NOT scientific results. Fixed seed 20261126 and frozen Model-0 artifacts.",
+  "status": "PASS",
+  "data_class": "SYNTHETIC / DEMONSTRATION ONLY",
+  "n_candidates": 120,
+  "n_features": 41,
+  "n_in_range": 116,
+  "high_pool_n": 7,
+  "low_pool_n": 7,
+  "n_selected": 7
+}

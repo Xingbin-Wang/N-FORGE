@@ -1,0 +1,10 @@
+{
+  "name": "Equal_1_1_1",
+  "weights": {
+    "RF": 0.3333333333333333,
+    "CatBoost": 0.3333333333333333,
+    "XGB": 0.3333333333333333
+  },
+  "status": "Round3 primary decision layer",
+  "input": "within-scope percentile ranks, NOT raw predictions"
+}

@@ -1,0 +1,9 @@
+{
+  "N_raw": 5040,
+  "N_primary": 5034,
+  "N_excluded": 6,
+  "P1_all_M": 1,
+  "background_standard_residues": 2399064,
+  "max_abs_log2": 1.8437814289306913,
+  "zero_log2_cells": 19
+}

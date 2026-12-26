@@ -1,0 +1,6 @@
+# Runtime dependencies for the Result 1 computational pipeline.
+# Python 3.10+ is required; the verified interpreter is Python 3.12.9 (see Methods.md).
+# See environment.yml for a conda specification.
+numpy==2.4.6
+pandas==2.3.3
+openpyxl==3.1.5

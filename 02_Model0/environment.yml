@@ -1,0 +1,16 @@
+name: result2-computational
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2.4.6
+  - pandas=2.3.3
+  - scipy=1.17.1
+  - scikit-learn=1.9.0
+  - joblib=1.5.3
+  - openpyxl=3.1.5
+  - pip
+  - pip:
+      - catboost==1.2.10
+# ViennaRNA / RNAfold is a system dependency, not a Python package.
+#   conda install -c bioconda viennarna      (or apt/brew/dmg; see README section 7)

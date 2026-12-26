@@ -1,0 +1,13 @@
+# Runtime dependencies for the Result 2 computational pipeline.
+# Python 3.10+ is required; the verified interpreter is Python 3.12.9.
+# See environment.yml for a conda specification and README section 8 for the tested set.
+#
+# NOTE: the frozen Model-0 artifacts were pickled with scikit-learn 1.8.0. Loading them with
+# 1.9.0 emits an InconsistentVersionWarning; predictions reproduce to 5e-10, verified.
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.9.0
+joblib==1.5.3
+catboost==1.2.10
+openpyxl==3.1.5

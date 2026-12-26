@@ -1,0 +1,4 @@
+﻿Contrast,Group_A,Group_B,Observed_delta,CI95_lower,CI95_upper,Excludes_zero
+primary_block1_vs_downstream,Block_1_P2_P10,P11_P50,0.04799842,0.04069941,0.0500974,True
+secondary_block1_vs_P11_P20,Block_1_P2_P10,P11_P20,0.03349249,0.0265811,0.03794472,True
+strict_length_matched,Block_1_P2_P10,P11_P19,0.03347106,0.02628995,0.03800559,True

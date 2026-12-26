@@ -1,0 +1,8 @@
+Category,Count,Features,Nature
+RNA structure (MFE),2,"MFE_15nt, MFE_30nt","continuous, RNAfold --noPS"
+GC content,2,"GC_15, GC_30",continuous
+N-terminal processing,1,M_cleavage,"binary, reads p[1]"
+Per-position AA properties (P2-P4),12,"pos1/2/3 x {category, charge, hydro, polarity}",ordinal category 1-5 + charge + hydropathy + binary polarity
+Segment / global physicochemical,9,"seg5_7_*, seg8_10_*, global_* x {total_charge, mean_hydro, polarity_ratio}",continuous / integer
+Motif,5,"KR_rich, DE_rich, KxxD, P_rich, Hydro_stretch",binary indicators
+Codon usage,4,"mean_codon_freq, min_codon_freq, low_freq_ratio_q25, std_codon_freq","DNA-derived; q25 = 7.6 fixed threshold, ddof = 0"

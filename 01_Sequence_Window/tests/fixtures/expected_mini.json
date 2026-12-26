@@ -1,0 +1,20 @@
+{
+  "fixture": "synthetic test fixture - NOT real research data",
+  "design": {
+    "mini_A": "M + 49 S",
+    "mini_B": "M + 49 A",
+    "mini_C": "M + 25 L + 24 S",
+    "mini_D": "M + 49 G",
+    "mini_short": "M + 29 C  (excluded: length < 50)",
+    "mini_ambig": "M + 8 K + X + 40 K  (excluded: non-standard residue within first 50)"
+  },
+  "N_raw": 6,
+  "N_primary": 4,
+  "N_excluded": 2,
+  "background_standard_residues": 200,
+  "P1_all_M": true,
+  "P2_counts": {"S": 1, "A": 1, "L": 1, "G": 1},
+  "P2_zero_count_amino_acids": 16,
+  "P2_TV_fraction": 0.135,
+  "P50_TV_fraction": 0.145
+}

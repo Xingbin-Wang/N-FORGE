@@ -1,0 +1,15 @@
+﻿claim_id,claim,evidence_location,evidence_status,supports_manuscript_text,note
+C1,V1/V2/V3 are three accumulated-data states of one ranking framework (177/267/318),docs/COMPUTATIONAL_METHODS_FACTS.md 1.2; src/stages/s01_data.py,CODE_VERIFIED + ARTIFACT_VERIFIED,yes,not a monotone-improvement claim
+C2,"All three learners share the 35 features but differ in supervision: RF and CatBoost regress continuous log2FC; XGBRanker learns pairwise preferences from a four-tier phenotype class (whose top tier is Strong)",src/stages/s03_models.py docstring; FACTS 1.6-1.8; 3.1-3.8,CODE_VERIFIED,yes,binary Strong is the HR/EF evaluation label; four-tier Strong is the ranker bin
+C3,Consensus = equal-weight mean of three percentile ranks; not a fluorescence value,src/stages/s04_score.py; FACTS 4.1-4.3,CODE_VERIFIED,yes,
+C4,Two complementary library-generation strategies feed two experimental cycles,src/stages/s05_library.py; FACTS 5.1-5.5,CODE_VERIFIED,yes,library composition is internal
+C5,Standard DNA uses highest-frequency codons; 90/90 Round-2 constructs confirmed,src/common/aa_tables.py; FACTS 6.1,CODE_VERIFIED + ARTIFACT_VERIFIED,yes,
+C6,"The two rounds' synonymous searches differ in regime, scope and selection",src/stages/s06_codon.py; FACTS 6.2-6.8,CODE_VERIFIED,yes,must be described as two methods
+C7,Round 2 final DNA equals the optimiser primary for 90/90 constructs,FACTS 6.11; internal design workbook,ARTIFACT_VERIFIED,yes,the three paired synonymous-control constructs are outside the current manuscript scope per owner decision and are not analysed here
+C8,Internal evaluation is repeated sequence-aware grouped CV on complete OOF populations,src/stages/s08_internal_eval.py; FACTS 8.1-8.10,CODE_VERIFIED,yes,non-nested; see FACTS 8.11
+C9,Two prospective cycles exist; V3 has none,src/stages/s09_prospective.py; docs/PROSPECTIVE_SCORE_LINEAGE.md,CODE_VERIFIED,yes,
+C10,Cross-generation metric comparison is not a valid performance ranking,FACTS 'Statements the evidence does NOT support',CODE_VERIFIED,yes,"populations, prevalence and candidate pools differ"
+C11,"NDCG uses linear gain, log2 discount, k = ceil(0.2n)",docs/NDCG_DEFINITION.md; src/common/stats.py,CODE_VERIFIED,yes,correction of an earlier description
+C12,RF is unweighted; CatBoost is FCContinuous weighted; consensus weights are 1:1:1,CHANGELOG C3-C4; FACTS 3.1-3.3; four-weight CV summary,CODE_VERIFIED + ARTIFACT_VERIFIED,yes,three distinct notions of 'weight'
+C13,177 constructs = 168 unique peptides and 168 unique DNA; nine peptides measured twice,FACTS 1.3-1.4,ARTIFACT_VERIFIED,yes,replicate nature is an experimental-record question
+C14,Prospective Cycle 1 primary uses the final synthesised DNA; a standard-DNA sensitivity exists,docs/PROSPECTIVE_SCORE_LINEAGE.md,ARTIFACT_VERIFIED,yes,0.2102 primary vs 0.2861 sensitivity

@@ -1,0 +1,27 @@
+{
+  "_comment": "Public numerical anchors: aggregate method-level results only. Real construct IDs, per-design values and transfer correlations are excluded from the public regression baseline.",
+  "labels": {
+    "n_genes": 3084,
+    "ols_slope": 0.00010525179295,
+    "ols_intercept": 5.6588025828,
+    "ols_r2": 0.0017425803
+  },
+  "strict_cv": {
+    "lasso": 0.1822,
+    "rf": 0.1866,
+    "catboost": 0.1785
+  },
+  "permutation": {
+    "max_p": 0.009900990099
+  },
+  "intersections": {
+    "M": {
+      "high": 2232,
+      "low": 1412
+    },
+    "noM": {
+      "high": 2137,
+      "low": 1346
+    }
+  }
+}

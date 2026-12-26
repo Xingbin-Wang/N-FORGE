@@ -1,0 +1,96 @@
+{
+  "features": "frozen 35-feature schema (src/config.py FEATURES); order is part of the model identity",
+  "target": "log2FC = log2(Mean_FC)",
+  "rf": {
+    "weight": "Weight_NoWeight (unweighted)",
+    "params": {
+      "bootstrap": true,
+      "max_depth": null,
+      "max_features": "sqrt",
+      "max_samples": 0.7,
+      "min_samples_leaf": 5,
+      "min_samples_split": 4,
+      "n_estimators": 1000
+    }
+  },
+  "catboost": {
+    "weight": "clip(2**log2FC, 0.5, 3.0), training fold only",
+    "params": {
+      "loss_function": "RMSE",
+      "iterations": 770,
+      "learning_rate": 0.03,
+      "depth": 3,
+      "l2_leaf_reg": 20.0,
+      "random_strength": 8.0,
+      "rsm": 0.6,
+      "grow_policy": "SymmetricTree"
+    }
+  },
+  "xgbranker": {
+    "objective": "rank:pairwise",
+    "pair_targets": {
+      "Strong>Low": 1200,
+      "Strong>Neutral": 900,
+      "Strong>Moderate": 450,
+      "Moderate>Low": 300,
+      "Neutral>Low": 150
+    },
+    "phenotype_cuts_fc": [
+      0.8,
+      1.35,
+      1.9
+    ],
+    "params": {
+      "max_depth": 3,
+      "learning_rate": 0.05552167404287532,
+      "n_estimators": 459,
+      "min_child_weight": 2.9406401971419327,
+      "subsample": 0.9968095560515421,
+      "colsample_bytree": 0.8466506091194232,
+      "reg_lambda": 0.24602194368459523,
+      "reg_alpha": 0.9948565886769862,
+      "gamma": 0.2290376895797026
+    }
+  },
+  "consensus": {
+    "formula": "(pct_RF + pct_CatBoost + pct_XGBRanker)/3",
+    "weights": [
+      0.3333333333333333,
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "percentile": "average-rank, pct=True, within a declared scope",
+    "tie_handling": "average rank"
+  },
+  "cv": {
+    "scheme": "StratifiedGroupKFold",
+    "n_splits": 5,
+    "n_repeats": 20,
+    "seed_rule": "30042 + 97*(repeat+1)",
+    "per_fold_seed": "seed + fold",
+    "group_hd": 1,
+    "group_rule": "identical peptide OR shared Evolution parent base OR Hamming<=1"
+  },
+  "strong_threshold_fc": 1.9,
+  "primary_budget": 0.2,
+  "budgets": [
+    0.05,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "model_generation": "V2",
+  "training_rounds": [
+    "Round1",
+    "Round2"
+  ],
+  "training_n": 267,
+  "rounds": {
+    "Round1": 177,
+    "Round2": 90
+  },
+  "used_to_design_round": "Round3",
+  "prospective": "V2 -> Round3 (n=51 measured)",
+  "final_fit_seed": 31041,
+  "artifact_note": "V2 re-used the V1 hyper-parameters unchanged; only the training data changed."
+}

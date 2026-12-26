@@ -1,0 +1,11 @@
+# Versions exercised for the Result 4 pipeline (Windows, verified Python 3.12.9;
+# see CHANGELOG_RC1_to_RC2.md note D1 - the earlier "3.12.10" header was wrong).
+numpy>=2.4,<3
+pandas>=2.3,<3
+scipy>=1.17,<2
+openpyxl>=3.1
+PyYAML>=6.0
+# required only for the SHAP stage (--mode archive)
+xgboost==3.4.1
+catboost==1.2.10
+shap==0.51.0

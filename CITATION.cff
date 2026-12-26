@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it using the metadata below."
+title: "N-FORGE"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Xingbin
+version: "1.0.0"
+license: MIT
+keywords:
+  - protein expression
+  - N-terminal peptide
+  - machine learning
+  - sequence design
+  - protein engineering
+  - synthetic biology
+  - Komagataella phaffii
+  - Pichia pastoris

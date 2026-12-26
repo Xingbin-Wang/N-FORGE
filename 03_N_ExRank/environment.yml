@@ -1,0 +1,21 @@
+# conda specification for N-FORGE Supplementary Code v1.0 -> 03_N_ExRank
+# Verified interpreter: Python 3.12.9 (python=3.12 resolves to the 3.12 series).
+# RNAfold is the only non-pip dependency; pin it via the bioconda channel.
+name: result3-methods
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - numpy=2.4
+  - pandas=2.3
+  - scipy=1.17
+  - scikit-learn=1.9
+  - joblib=1.5
+  - openpyxl=3.1
+  - viennarna=2.7            # provides RNAfold
+  - pip
+  - pip:
+      - catboost==1.2.10
+      - xgboost==3.4.1
+      - XlsxWriter==3.2.9
